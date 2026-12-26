@@ -400,6 +400,42 @@ screenCanvas.onpointerup = (e) => {
 screenCanvas.onpointercancel = screenCanvas.onlostpointercapture = () => {
   drag = null
 }
+
+const fullscreenButton = document.getElementById('fullscreen')
+const root = document.documentElement
+const enterFullscreen = root.requestFullscreen || root.webkitRequestFullscreen
+const leaveFullscreen = document.exitFullscreen || document.webkitExitFullscreen
+
+function syncFullscreen() {
+  const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+  const label = active ? 'Exit fullscreen' : 'Enter fullscreen'
+  fullscreenButton.classList.toggle('expanded', active)
+  fullscreenButton.setAttribute('aria-label', label)
+  fullscreenButton.title = label + ' (F)'
+}
+
+async function toggleFullscreen() {
+  if (fullscreenButton.hidden) return
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) await leaveFullscreen.call(document)
+    else await enterFullscreen.call(root)
+  } catch {
+    // A browser can deny the request or cancel it during a transition.
+    syncFullscreen()
+  }
+}
+
+if (enterFullscreen && leaveFullscreen && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled)) {
+  syncFullscreen()
+  fullscreenButton.hidden = false
+  fullscreenButton.addEventListener('click', (event) => {
+    if (event.detail) fullscreenButton.blur()
+    toggleFullscreen()
+  })
+  document.addEventListener('fullscreenchange', syncFullscreen)
+  document.addEventListener('webkitfullscreenchange', syncFullscreen)
+}
+
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
   switch (e.key.toLowerCase()) {
@@ -413,12 +449,13 @@ document.addEventListener('keydown', (e) => {
       muted = !muted
       break
     case ' ':
+      if (e.target === fullscreenButton) return
       paused = !paused
       break
     case 'f':
-      if (document.fullscreenElement) document.exitFullscreen()
-      else document.documentElement.requestFullscreen?.().catch(() => {})
-      break
+      e.preventDefault()
+      toggleFullscreen()
+      return
     case 'b':
       action(fireX, 216)
       break

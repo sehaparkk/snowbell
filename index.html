@@ -40,6 +40,42 @@
         -webkit-touch-callout: none;
         outline: none;
       }
+      #fullscreen {
+        position: fixed;
+        top: calc(10px + env(safe-area-inset-top));
+        right: calc(10px + env(safe-area-inset-right));
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: 0;
+        background: transparent;
+        color: #fff5bf;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #fullscreen svg {
+        display: block;
+        fill: currentColor;
+        filter: drop-shadow(0 2px #151a3d);
+      }
+      #fullscreen .exit,
+      #fullscreen.expanded .enter {
+        display: none;
+      }
+      #fullscreen.expanded .exit {
+        display: inline;
+      }
+      #fullscreen.expanded {
+        opacity: 0.45;
+      }
+      #fullscreen:hover,
+      #fullscreen:focus-visible {
+        color: #fff;
+        opacity: 1;
+      }
+      #fullscreen:focus-visible {
+        outline: 2px solid #fff5bf;
+      }
     </style>
   </head>
   <body>
@@ -50,6 +86,12 @@
     >
       A pixel-art winter night with falling snow, a bonfire, and two warm cottages.
     </canvas>
+    <button id="fullscreen" type="button" aria-keyshortcuts="F" hidden>
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="enter" d="M0 0h6v2H2v4H0zM10 0h6v6h-2V2h-4zM0 10h2v4h4v2H0zM14 10h2v6h-6v-2h4z" />
+        <path class="exit" d="M4 0h2v6H0V4h4zM10 0h2v4h4v2h-6zM0 10h6v6H4v-4H0zM10 10h6v2h-4v4h-2z" />
+      </svg>
+    </button>
     <script src="art/pixels.js"></script>
     <script src="art/landscape.js"></script>
     <script src="art/cottages.js"></script>

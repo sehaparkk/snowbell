@@ -8,6 +8,7 @@ Leave the village open and watch the snow settle. Smoke drifts out of the chimne
 
 ### Things to try
 
+- Use the four corners in the upper right to enter or exit fullscreen on supported browsers.
 - Drag through the snow. It piles up along your path and gradually settles. Tap bare snow to scatter a handful.
 - Sweep through the air to blow the flakes, smoke and sparks sideways.
 - Tap the bonfire to stoke it, the tree to shake its branches or a cottage to change the lights inside.
