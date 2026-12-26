@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#13183d" />
+    <title>Snowbell · Christmas Eve</title>
+    <meta
+      name="description"
+      content="An interactive pixel-art Christmas town. Stir the snow, warm your hands by the fire or just watch the flakes fall."
+    />
+    <meta property="og:title" content="Snowbell · Christmas Eve" />
+    <meta
+      property="og:description"
+      content="A snowy little town with a fire to tend and a radio to play."
+    />
+    <meta property="og:image" content="https://sehaparkk.github.io/snowbell/snowbell.jpg" />
+    <meta property="og:url" content="https://sehaparkk.github.io/snowbell/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #101636;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      #scene {
+        width: 100%;
+        height: 100%;
+        display: block;
+        image-rendering: pixelated;
+        touch-action: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      tabindex="0"
+      aria-label="Snowbell. A quiet Christmas town. Drag snow or stir the sky. Select the fire, cottages, tree, cat, snowman or radio. Press M for music, S to mute, F for fullscreen, and Space to pause."
+    >
+      A pixel-art winter night with falling snow, a bonfire, and two warm cottages.
+    </canvas>
+    <script src="art/pixels.js"></script>
+    <script src="art/landscape.js"></script>
+    <script src="art/cottages.js"></script>
+    <script src="art/square.js"></script>
+    <script src="art/quiet.js"></script>
+    <script src="snow.js"></script>
+    <script src="village.js"></script>
+  </body>
+</html>
